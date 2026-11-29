@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # رابط خريطة الموقع الرسمية
-Sitemap: https://emiratesprohub.com/sitemap.xml
+Sitemap: https://emirates-rights.com/sitemap.xml

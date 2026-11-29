@@ -49,12 +49,12 @@ export function Footer() {
             <li><Link to="/terms" className="transition-colors hover:text-white hover:underline">الشروط والأحكام</Link></li>
             <li>
               <a 
-                href="mailto:emiratesprohub@gmail.com" 
+                href="mailto:emirates-rights@gmail.com" 
                 className="inline-flex items-center gap-2 text-white transition-opacity hover:opacity-80" 
                 dir="ltr"
               >
                 <Mail className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
-                <span className="font-bold text-white">emiratesprohub@gmail.com</span>
+                <span className="font-bold text-white">emirates-rights@gmail.com</span>
               </a>
             </li>
           </ul>
