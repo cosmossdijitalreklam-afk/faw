@@ -33,9 +33,9 @@ const features = [
     icon: Clock,
     title: "متابعة لحظية",
     text: "معرفة مرحلة الشكوى والتحديثات عبر رقم الطلب.",
-    tile: "bg-emerald-500 text-white",
+    tile: "bg-flag-green text-white",
     iconBox: "bg-white/15 text-white ring-1 ring-white/25",
-    body: "text-white/80",
+    body: "text-white/85",
     numColor: "text-white/20",
   },
   {
@@ -47,7 +47,7 @@ const features = [
     tile: "bg-silver-200 text-primary",
     iconBox: "bg-primary text-accent",
     body: "text-muted-foreground",
-    numColor: "text-primary/10",
+    numColor: "text-primary/15",
   },
 ] as const;
 
@@ -86,7 +86,6 @@ function RevealLine({ text, className = "", startDelay, reduce }: RevealLineProp
   );
 }
 
-/* ختم هندسي: حلقات متدرجة من الفضي إلى الزمردي + حلقة تدرّج تدور ببطء */
 /* ختم هندسي: حلقات متدرجة + حلقة تدرّج تدور ببطء + اللوغو بالمركز */
 function SealEmblem({ reduce }: { reduce: boolean | null }) {
   const ticks = Array.from({ length: 60 }, (_, i) => i * 6);
@@ -179,7 +178,7 @@ export function HeroSection({ onPrimaryClick }: HeroSectionProps) {
         {/* البطاقة الرئيسية */}
         <motion.div
           variants={tile}
-          className="relative isolate flex flex-col justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-dark-card to-dark-bg p-7 md:col-span-8 md:rounded-[2.75rem] md:p-12"
+          className="relative isolate flex flex-col justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-dark-card to-dark-bg p-6 sm:p-7 md:col-span-8 md:rounded-[2.75rem] md:p-12"
         >
           {/* زخرفة دوائر خفيفة في الزاوية */}
           <svg
@@ -229,7 +228,7 @@ export function HeroSection({ onPrimaryClick }: HeroSectionProps) {
             <a
               href="#complaint-form"
               onClick={onPrimaryClick}
-              className="group inline-flex items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-base font-bold text-accent-foreground shadow-glow transition-[background-color,box-shadow,transform] duration-300 hover:bg-brand-red-hover hover:shadow-card active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="group inline-flex items-center justify-center gap-3 rounded-full bg-accent px-7 py-3.5 sm:px-8 sm:py-4 text-base font-bold text-accent-foreground shadow-glow transition-[background-color,box-shadow,transform] duration-300 hover:bg-brand-red-hover hover:shadow-card active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <FileCheck2 className="h-5 w-5 shrink-0" />
               <span>تقديم شكوى جديدة</span>
@@ -246,7 +245,7 @@ export function HeroSection({ onPrimaryClick }: HeroSectionProps) {
           <SealEmblem reduce={reduce} />
         </motion.div>
 
-        {/* بطاقات المزايا: تدرّج من الزمردي الداكن إلى الفضي */}
+        {/* بطاقات المزايا السفلية */}
         {features.map(
           ({ id, no, icon: Icon, title, text, tile: tileCls, iconBox, body, numColor }) => (
             <motion.div
@@ -254,20 +253,22 @@ export function HeroSection({ onPrimaryClick }: HeroSectionProps) {
               variants={tile}
               whileHover={reduce ? undefined : { y: -4 }}
               transition={{ type: "spring", stiffness: 320, damping: 24 }}
-              className={`relative flex items-start gap-4 overflow-hidden rounded-[1.75rem] p-5 md:col-span-4 md:rounded-[2rem] ${tileCls}`}
+              className={`relative flex items-start gap-3.5 sm:gap-4 overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] p-4 sm:p-5 md:col-span-4 md:rounded-[2rem] ${tileCls}`}
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute -top-2 end-4 select-none text-6xl font-extrabold leading-none ${numColor}`}
+                className={`pointer-events-none absolute top-2.5 end-3.5 sm:top-1 sm:end-4 select-none font-mono text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight ${numColor}`}
               >
                 {no}
               </span>
-              <div className={`relative shrink-0 rounded-2xl p-3 ${iconBox}`}>
+
+              <div className={`relative z-10 shrink-0 rounded-2xl p-2.5 sm:p-3 ${iconBox}`}>
                 <Icon className="h-5 w-5" />
               </div>
-              <div className="relative">
-                <h2 className="text-base font-bold">{title}</h2>
-                <p className={`mt-1 text-sm leading-relaxed ${body}`}>{text}</p>
+
+              <div className="relative z-10 min-w-0 flex-1 pe-10 sm:pe-12">
+                <h2 className="text-sm sm:text-base font-bold leading-snug">{title}</h2>
+                <p className={`mt-1 text-xs sm:text-sm leading-relaxed ${body}`}>{text}</p>
               </div>
             </motion.div>
           )
