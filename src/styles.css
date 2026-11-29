@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@theme {
+  /* Brand Palette: Emerald + Silver */
+  --color-dark-bg: #052E24;          /* زمردي داكن - الخلفيات الرئيسية */
+  --color-dark-card: #0A3D30;        /* زمردي للبطاقات الداكنة */
+  --color-dark-glass: rgba(5, 46, 36, 0.86);
+
+  --color-brand-red: #C5CCD0;        /* فضي - الأزرار والـ Accent */
+  --color-brand-red-hover: #A9B2B8;  /* فضي أغمق عند الهوفر */
+
+  --color-flag-red: #C8102E;         /* أحمر للتنبيهات والأخطاء فقط */
+  --color-flag-green: #1F9D63;       /* أخضر فاتح للحالات الإيجابية والنجاح */
+
+  --color-light-bg: #F2F5F4;         /* فضي مائل للأبيض بلمسة خضراء */
+  --color-light-card: #FFFFFF;
+
+  /* Functional / Semantic tokens */
+  --color-background: #FFFFFF;
+  --color-surface: #F2F5F4;
+  --color-foreground: #0A1F19;
+  --color-muted: #66726D;
+  --color-muted-foreground: #43524B;
+
+  /* Primary & Accent tokens */
+  --color-primary: #052E24;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent: #C5CCD0;
+  --color-accent-foreground: #052E24; /* نص زمردي داكن على الفضي لتباين واضح */
+  --color-border: #D5DDDA;
+
+  /* Shades (اختياري): درجات إضافية للاستخدام في المكونات */
+  --color-silver-100: #EEF1F2;
+  --color-silver-200: #DDE2E5;
+  --color-silver-300: #C5CCD0;
+  --color-silver-400: #A9B2B8;
+  --color-silver-500: #8A949B;
+
+  --color-emerald-100: #D3E6DF;
+  --color-emerald-300: #5E9C88;
+  --color-emerald-500: #17604B;
+  --color-emerald-700: #0A3D30;
+  --color-emerald-900: #052E24;
+
+  /* Typography */
+  --font-sans: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-heading: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  /* Radii & Shadows */
+  --radius: 0.75rem;
+  --shadow-soft: 0 4px 20px rgba(5, 46, 36, 0.07);
+  --shadow-card: 0 12px 30px rgba(5, 46, 36, 0.18);
+  --shadow-glow: 0 15px 35px rgba(197, 204, 208, 0.28);
+}
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.6;
+  }
+  
+  /* عناوين بارزة وقوية تماماً مثل تصميم الصورة */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 800; /* وزن عريض جداً Heavy/Bold */
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  
+  ::selection {
+    background-color: var(--color-brand-red);
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-red);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: 2.5rem;
+  }
+}
+@media (min-width: 1280px) {
+  .container-page {
+    padding-inline: 4rem;
+  }
+}
+
+@layer utilities {
+  .container-px {
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-px {
+      padding-inline: 2.5rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-px {
+      padding-inline: 4rem;
+    }
+  }
+
+  /* 1. التداخل الخاص بالبطاقات العائمة أسفل الهيرو (Floating Overlap Cards) */
+  .hero-overlap-grid {
+    margin-top: -4rem;
+    position: relative;
+    z-index: 30;
+  }
+  @media (min-width: 768px) {
+    .hero-overlap-grid {
+      margin-top: -5.5rem;
+    }
+  }
+
+  /* 2. البطاقات الشفافة الداكنة (مثل كروت Gallery و FAQ في الصورة) */
+ .card-dark-overlay {
+  background: rgba(7, 48, 37, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 204, 208, 0.18);
+}
+
+  /* 3. الخط الأحمر الصغير أسفل العناوين (مثل سكشن الخدمات في الصورة) */
+  .heading-line-red {
+    position: relative;
+    display: inline-block;
+  }
+  .heading-line-red::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: var(--color-brand-red);
+    margin: 8px auto 0 auto;
+    border-radius: 2px;
+  }
+
+  /* 4. تأثير الهوفر والتكبير للصور داخل الكروت */
+  .img-zoom-hover {
+    overflow: hidden;
+  }
+  .img-zoom-hover img {
+    transition: transform 0.4s ease-in-out;
+  }
+  .img-zoom-hover:hover img {
+    transform: scale(1.06);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Animations */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
